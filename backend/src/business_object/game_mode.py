@@ -23,7 +23,8 @@ class DiceMode(GameMode):
             winner = p2
         else:
             winner = None
-        desc = f"{p1.username}:{d1} - {p2.username}:{d2} : {winner.username} won."
+        win = f"{winner.username} won" if winner is not None else "duce"
+        desc = f"{p1.username}:{d1} - {p2.username}:{d2} : {win}."
         return Game(p1, p2, Game_mode_enum.DICE, winner, desc, datetime.now())
 
 
